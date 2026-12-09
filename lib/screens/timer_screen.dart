@@ -1,0 +1,16 @@
+import 'dart:async';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/material.dart';
+import '../services/firestore_service.dart';
+
+class TimerScreen extends StatefulWidget { const TimerScreen({super.key}); @override State<TimerScreen> createState()=>_TimerScreenState(); }
+class _TimerScreenState extends State<TimerScreen> {
+  final _group=TextEditingController();
+  final _service=FirestoreService();
+  int _minutes=25; Timer? _ticker; Stream<DocumentSnapshot<Map<String,dynamic>>>? _timerStream; String _streamGroup='';
+  Stream<DocumentSnapshot<Map<String,dynamic>>> _getTimerStream(String id){if(_streamGroup!=id){_streamGroup=id;_timerStream=_service.watchTimer(id);}return _timerStream!;}
+  @override void initState(){super.initState();_ticker=Timer.periodic(const Duration(seconds:1),(_){if(mounted)setState((){});});}
+  @override void dispose(){_ticker?.cancel();_group.dispose();super.dispose();}
+  Future<void> _action(String action) async {if(_group.text.trim().isEmpty){ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Enter a group ID.')));return;}try{await _service.updateSharedTimer(_group.text.trim(),action,durationSeconds:action=='start'?_minutes*60:null);}catch(e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('$e')));}}
+  @override Widget build(BuildContext context)=>ListView(padding:const EdgeInsets.all(16),children:[const Text('Shared focus timer',style:TextStyle(fontSize:20,fontWeight:FontWeight.bold)),const SizedBox(height:8),const Text('The timer is controlled by a Cloud Function so group members receive one authoritative state.'),const SizedBox(height:16),TextField(controller:_group,onChanged:(_)=>setState((){}),decoration:const InputDecoration(labelText:'Study group ID',border:OutlineInputBorder())),const SizedBox(height:12),DropdownButtonFormField<int>(value:_minutes,decoration:const InputDecoration(labelText:'Focus duration'),items:const [15,25,30,45,50].map((m)=>DropdownMenuItem(value:m,child:Text('$m minutes'))).toList(),onChanged:(v)=>setState(()=>_minutes=v??25)),const SizedBox(height:12),Wrap(spacing:8,children:[FilledButton(onPressed:()=>_action('start'),child:const Text('Start / restart')),OutlinedButton(onPressed:()=>_action('pause'),child:const Text('Pause')),OutlinedButton(onPressed:()=>_action('resume'),child:const Text('Resume')),OutlinedButton(onPressed:()=>_action('reset'),child:const Text('Reset'))]),const SizedBox(height:24),if(_group.text.trim().isNotEmpty)StreamBuilder(stream:_getTimerStream(_group.text.trim()),builder:(context,s){if(!s.hasData)return const SizedBox.shrink();final d=s.data!.data();if(d==null)return const Text('No shared timer has been started.');final state=d['state']??'idle';final ends=d['endsAt'];final seconds=state=='running'&&ends!=null?((ends.toDate() as DateTime).difference(DateTime.now()).inSeconds).clamp(0,86400):((d['remainingSeconds'] as num?)?.toInt()??0);return Card(child:Padding(padding:const EdgeInsets.all(20),child:Column(children:[Text('$state',style:Theme.of(context).textTheme.titleLarge),Text('${(seconds~/60).toString().padLeft(2,'0')}:${(seconds%60).toString().padLeft(2,'0')}',style:Theme.of(context).textTheme.displayMedium)])));})]);
+}

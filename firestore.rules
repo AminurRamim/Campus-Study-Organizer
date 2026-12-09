@@ -1,67 +1,67 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    function isSignedIn() {
-      return request.auth != null;
+    function signedIn() { return request.auth != null; }
+    function isGroupMember(groupId) {
+      return signedIn() && request.auth.uid in
+        get(/databases/$(database)/documents/groups/$(groupId)).data.members;
     }
 
-    function isOwner(uid) {
-      return isSignedIn() && request.auth.uid == uid;
-    }
-
-    // users/{uid}: profile, preferences, courses
     match /users/{uid} {
-      allow read, create, update: if isOwner(uid);
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['displayName','email','createdAt','courses','availability','updatedAt'])
+        && request.resource.data.displayName is string;
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['displayName','courses','availability','contactPreferences','updatedAt']);
       allow delete: if false;
     }
 
-    // rooms/{roomId}: name, capacity, amenities, occupancy, updatedAt
+    // Room data is written only by trusted campus/admin ingestion.
     match /rooms/{roomId} {
-      allow read: if isSignedIn();
-      allow write: if false; // Updated by backend/admin pipeline
+      allow read: if signedIn();
+      allow write: if false;
     }
 
-    // groups/{groupId}: course, owner, members, capacity
     match /groups/{groupId} {
-      allow read: if isSignedIn() && (
-        request.auth.uid in resource.data.members ||
-        resource.data.owner == request.auth.uid
-      );
-
-      allow create: if isSignedIn()
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['name','course','owner','members','capacity','createdAt'])
         && request.resource.data.owner == request.auth.uid
+        && request.resource.data.members is list
+        && request.resource.data.members.size() == 1
         && request.auth.uid in request.resource.data.members
         && request.resource.data.capacity is int
-        && request.resource.data.capacity > 0
-        && request.resource.data.members.size() <= request.resource.data.capacity;
+        && request.resource.data.capacity >= 2
+        && request.resource.data.capacity <= 100;
+      // Membership changes are performed by callable Cloud Functions after capacity checks.
+      allow update: if false;
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
 
-      // Member join/leave or owner updates, enforcing capacity and preventing non-owner member removal
-      allow update: if isSignedIn() && (
-        (resource.data.owner == request.auth.uid
-          && request.resource.data.members.size() <= resource.data.capacity)
-        ||
-        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
-          && !(request.auth.uid in resource.data.members)
-          && request.auth.uid in request.resource.data.members
-          && request.resource.data.members.size() == resource.data.members.size() + 1
-          && request.resource.data.members.size() <= resource.data.capacity)
-        ||
-        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
-          && request.auth.uid in resource.data.members
-          && !(request.auth.uid in request.resource.data.members)
-          && request.resource.data.members.size() == resource.data.members.size() - 1)
-      );
-
-      allow delete: if isSignedIn() && resource.data.owner == request.auth.uid;
-
-      // groups/{groupId}/sessions/{sessionId}: start, end, room, attendees, status
-      match /sessions/{sessionId} {
-        allow read: if isSignedIn()
-          && request.auth.uid in get(/databases/$(database)/documents/groups/$(groupId)).data.members;
-        // Writes go through Cloud Function conflict check so clients cannot bypass overlap validation
-        allow write: if false;
+      match /messages/{messageId} {
+        allow read: if isGroupMember(groupId);
+        allow create: if isGroupMember(groupId)
+          && request.resource.data.keys().hasOnly(['senderId','text','createdAt'])
+          && request.resource.data.senderId == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 2000;
+        allow update, delete: if false;
       }
+      match /timer/{timerId} {
+        allow read: if isGroupMember(groupId);
+        allow write: if false; // Only Cloud Functions may mutate shared timer state.
+      }
+      match /sessions/{sessionId} {
+        allow read: if isGroupMember(groupId);
+        allow write: if false; // Only Cloud Functions may create/update sessions.
+      }
+    }
+
+    match /studySessions/{sessionId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.attendeeIds;
+      allow write: if false;
     }
   }
 }

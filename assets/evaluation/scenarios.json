@@ -1,0 +1,892 @@
+[
+  {
+    "id": "S01",
+    "label": "Typical week",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t1_1",
+        "course": "CSC 4360",
+        "title": "Scenario 1 task 1",
+        "dueHours": 12,
+        "estimatedHours": 1,
+        "difficulty": 1
+      },
+      {
+        "id": "t1_2",
+        "course": "MATH 2211",
+        "title": "Scenario 1 task 2",
+        "dueHours": 24,
+        "estimatedHours": 2,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "startHours": 2,
+        "endHours": 6
+      },
+      {
+        "startHours": 8,
+        "endHours": 12
+      }
+    ]
+  },
+  {
+    "id": "S02",
+    "label": "Overloaded week",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t2_1",
+        "course": "CSC 4360",
+        "title": "Scenario 2 task 1",
+        "dueHours": 24,
+        "estimatedHours": 3,
+        "difficulty": 2
+      },
+      {
+        "id": "t2_2",
+        "course": "MATH 2211",
+        "title": "Scenario 2 task 2",
+        "dueHours": 48,
+        "estimatedHours": 4,
+        "difficulty": 3
+      },
+      {
+        "id": "t2_3",
+        "course": "ENGL 1101",
+        "title": "Scenario 2 task 3",
+        "dueHours": 72,
+        "estimatedHours": 1,
+        "difficulty": 4
+      }
+    ],
+    "availability": [
+      {
+        "startHours": 2,
+        "endHours": 6
+      },
+      {
+        "startHours": 8,
+        "endHours": 12
+      }
+    ]
+  },
+  {
+    "id": "S03",
+    "label": "Overlapping availability",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t3_1",
+        "course": "CSC 4360",
+        "title": "Scenario 3 task 1",
+        "dueHours": 48,
+        "estimatedHours": 1,
+        "difficulty": 3
+      },
+      {
+        "id": "t3_2",
+        "course": "MATH 2211",
+        "title": "Scenario 3 task 2",
+        "dueHours": 72,
+        "estimatedHours": 2,
+        "difficulty": 4
+      },
+      {
+        "id": "t3_3",
+        "course": "ENGL 1101",
+        "title": "Scenario 3 task 3",
+        "dueHours": 96,
+        "estimatedHours": 3,
+        "difficulty": 5
+      },
+      {
+        "id": "t3_4",
+        "course": "CSC 4360",
+        "title": "Scenario 3 task 4",
+        "dueHours": 12,
+        "estimatedHours": 4,
+        "difficulty": 1
+      }
+    ],
+    "availability": [
+      {
+        "startHours": 2,
+        "endHours": 6
+      },
+      {
+        "startHours": 8,
+        "endHours": 12
+      },
+      {
+        "startHours": 4,
+        "endHours": 9
+      }
+    ]
+  },
+  {
+    "id": "S04",
+    "label": "No availability",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t4_1",
+        "course": "CSC 4360",
+        "title": "Scenario 4 task 1",
+        "dueHours": 72,
+        "estimatedHours": 3,
+        "difficulty": 4
+      },
+      {
+        "id": "t4_2",
+        "course": "MATH 2211",
+        "title": "Scenario 4 task 2",
+        "dueHours": 96,
+        "estimatedHours": 4,
+        "difficulty": 5
+      },
+      {
+        "id": "t4_3",
+        "course": "ENGL 1101",
+        "title": "Scenario 4 task 3",
+        "dueHours": 12,
+        "estimatedHours": 1,
+        "difficulty": 1
+      },
+      {
+        "id": "t4_4",
+        "course": "CSC 4360",
+        "title": "Scenario 4 task 4",
+        "dueHours": 24,
+        "estimatedHours": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "t4_5",
+        "course": "MATH 2211",
+        "title": "Scenario 4 task 5",
+        "dueHours": 48,
+        "estimatedHours": 3,
+        "difficulty": 3
+      }
+    ],
+    "availability": []
+  },
+  {
+    "id": "S05",
+    "label": "Short deadline",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t5_1",
+        "course": "CSC 4360",
+        "title": "Scenario 5 task 1",
+        "dueHours": 96,
+        "estimatedHours": 1,
+        "difficulty": 5
+      },
+      {
+        "id": "t5_2",
+        "course": "MATH 2211",
+        "title": "Scenario 5 task 2",
+        "dueHours": 12,
+        "estimatedHours": 2,
+        "difficulty": 1
+      }
+    ],
+    "availability": [
+      {
+        "startHours": 2,
+        "endHours": 6
+      },
+      {
+        "startHours": 8,
+        "endHours": 12
+      }
+    ]
+  },
+  {
+    "id": "S06",
+    "label": "Typical week",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t6_1",
+        "course": "CSC 4360",
+        "title": "Scenario 6 task 1",
+        "dueHours": 12,
+        "estimatedHours": null,
+        "difficulty": 1
+      },
+      {
+        "id": "t6_2",
+        "course": "MATH 2211",
+        "title": "Scenario 6 task 2",
+        "dueHours": 24,
+        "estimatedHours": 4,
+        "difficulty": 2
+      },
+      {
+        "id": "t6_3",
+        "course": "ENGL 1101",
+        "title": "Scenario 6 task 3",
+        "dueHours": 48,
+        "estimatedHours": 1,
+        "difficulty": 3
+      }
+    ],
+    "availability": [
+      {
+        "startHours": 2,
+        "endHours": 6
+      },
+      {
+        "startHours": 8,
+        "endHours": 12
+      }
+    ]
+  },
+  {
+    "id": "S07",
+    "label": "Overloaded week",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t7_1",
+        "course": "CSC 4360",
+        "title": "Scenario 7 task 1",
+        "dueHours": 24,
+        "estimatedHours": 1,
+        "difficulty": 2
+      },
+      {
+        "id": "t7_2",
+        "course": "MATH 2211",
+        "title": "Scenario 7 task 2",
+        "dueHours": 48,
+        "estimatedHours": 2,
+        "difficulty": 3
+      },
+      {
+        "id": "t7_3",
+        "course": "ENGL 1101",
+        "title": "Scenario 7 task 3",
+        "dueHours": 72,
+        "estimatedHours": 3,
+        "difficulty": 4
+      },
+      {
+        "id": "t7_4",
+        "course": "CSC 4360",
+        "title": "Scenario 7 task 4",
+        "dueHours": 96,
+        "estimatedHours": 4,
+        "difficulty": 5
+      }
+    ],
+    "availability": [
+      {
+        "startHours": 2,
+        "endHours": 6
+      },
+      {
+        "startHours": 8,
+        "endHours": 12
+      }
+    ]
+  },
+  {
+    "id": "S08",
+    "label": "Overlapping availability",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t8_1",
+        "course": "CSC 4360",
+        "title": "Scenario 8 task 1",
+        "dueHours": 48,
+        "estimatedHours": 3,
+        "difficulty": 3
+      },
+      {
+        "id": "t8_2",
+        "course": "MATH 2211",
+        "title": "Scenario 8 task 2",
+        "dueHours": 72,
+        "estimatedHours": 4,
+        "difficulty": 4
+      },
+      {
+        "id": "t8_3",
+        "course": "ENGL 1101",
+        "title": "Scenario 8 task 3",
+        "dueHours": 96,
+        "estimatedHours": 1,
+        "difficulty": 5
+      },
+      {
+        "id": "t8_4",
+        "course": "CSC 4360",
+        "title": "Scenario 8 task 4",
+        "dueHours": 12,
+        "estimatedHours": 2,
+        "difficulty": 1
+      },
+      {
+        "id": "t8_5",
+        "course": "MATH 2211",
+        "title": "Scenario 8 task 5",
+        "dueHours": 24,
+        "estimatedHours": 3,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "startHours": 2,
+        "endHours": 6
+      },
+      {
+        "startHours": 8,
+        "endHours": 12
+      },
+      {
+        "startHours": 4,
+        "endHours": 9
+      }
+    ]
+  },
+  {
+    "id": "S09",
+    "label": "No availability",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t9_1",
+        "course": "CSC 4360",
+        "title": "Scenario 9 task 1",
+        "dueHours": 72,
+        "estimatedHours": 1,
+        "difficulty": 4
+      },
+      {
+        "id": "t9_2",
+        "course": "MATH 2211",
+        "title": "Scenario 9 task 2",
+        "dueHours": 96,
+        "estimatedHours": 2,
+        "difficulty": 5
+      }
+    ],
+    "availability": [
+      {
+        "startHours": 2,
+        "endHours": 6
+      },
+      {
+        "startHours": 8,
+        "endHours": 12
+      }
+    ]
+  },
+  {
+    "id": "S10",
+    "label": "Short deadline",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t10_1",
+        "course": "CSC 4360",
+        "title": "Scenario 10 task 1",
+        "dueHours": 96,
+        "estimatedHours": 3,
+        "difficulty": 5
+      },
+      {
+        "id": "t10_2",
+        "course": "MATH 2211",
+        "title": "Scenario 10 task 2",
+        "dueHours": 0,
+        "estimatedHours": 4,
+        "difficulty": 1
+      },
+      {
+        "id": "t10_3",
+        "course": "ENGL 1101",
+        "title": "Scenario 10 task 3",
+        "dueHours": 24,
+        "estimatedHours": 1,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "startHours": 2,
+        "endHours": 6
+      },
+      {
+        "startHours": 8,
+        "endHours": 12
+      }
+    ]
+  },
+  {
+    "id": "S11",
+    "label": "Typical week",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t11_1",
+        "course": "CSC 4360",
+        "title": "Scenario 11 task 1",
+        "dueHours": 12,
+        "estimatedHours": 1,
+        "difficulty": 1
+      },
+      {
+        "id": "t11_2",
+        "course": "MATH 2211",
+        "title": "Scenario 11 task 2",
+        "dueHours": 24,
+        "estimatedHours": 2,
+        "difficulty": 2
+      },
+      {
+        "id": "t11_3",
+        "course": "ENGL 1101",
+        "title": "Scenario 11 task 3",
+        "dueHours": 48,
+        "estimatedHours": 3,
+        "difficulty": 3
+      },
+      {
+        "id": "t11_4",
+        "course": "CSC 4360",
+        "title": "Scenario 11 task 4",
+        "dueHours": 72,
+        "estimatedHours": 4,
+        "difficulty": 4
+      }
+    ],
+    "availability": [
+      {
+        "startHours": 2,
+        "endHours": 6
+      },
+      {
+        "startHours": 8,
+        "endHours": 12
+      }
+    ]
+  },
+  {
+    "id": "S12",
+    "label": "Overloaded week",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t12_1",
+        "course": "CSC 4360",
+        "title": "Scenario 12 task 1",
+        "dueHours": 24,
+        "estimatedHours": 3,
+        "difficulty": 2
+      },
+      {
+        "id": "t12_2",
+        "course": "MATH 2211",
+        "title": "Scenario 12 task 2",
+        "dueHours": 48,
+        "estimatedHours": 4,
+        "difficulty": 3
+      },
+      {
+        "id": "t12_3",
+        "course": "ENGL 1101",
+        "title": "Scenario 12 task 3",
+        "dueHours": 72,
+        "estimatedHours": 1,
+        "difficulty": 4
+      },
+      {
+        "id": "t12_4",
+        "course": "CSC 4360",
+        "title": "Scenario 12 task 4",
+        "dueHours": 96,
+        "estimatedHours": 2,
+        "difficulty": 5
+      },
+      {
+        "id": "t12_5",
+        "course": "MATH 2211",
+        "title": "Scenario 12 task 5",
+        "dueHours": 12,
+        "estimatedHours": 3,
+        "difficulty": 1
+      }
+    ],
+    "availability": [
+      {
+        "startHours": 2,
+        "endHours": 6
+      },
+      {
+        "startHours": 8,
+        "endHours": 12
+      }
+    ]
+  },
+  {
+    "id": "S13",
+    "label": "Overlapping availability",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t13_1",
+        "course": "CSC 4360",
+        "title": "Scenario 13 task 1",
+        "dueHours": 48,
+        "estimatedHours": 1,
+        "difficulty": 3
+      },
+      {
+        "id": "t13_2",
+        "course": "MATH 2211",
+        "title": "Scenario 13 task 2",
+        "dueHours": 72,
+        "estimatedHours": 2,
+        "difficulty": 4
+      }
+    ],
+    "availability": [
+      {
+        "startHours": 2,
+        "endHours": 6
+      },
+      {
+        "startHours": 8,
+        "endHours": 12
+      }
+    ]
+  },
+  {
+    "id": "S14",
+    "label": "No availability",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t14_1",
+        "course": "CSC 4360",
+        "title": "Scenario 14 task 1",
+        "dueHours": 72,
+        "estimatedHours": 3,
+        "difficulty": 4
+      },
+      {
+        "id": "t14_2",
+        "course": "MATH 2211",
+        "title": "Scenario 14 task 2",
+        "dueHours": 96,
+        "estimatedHours": 4,
+        "difficulty": 5
+      },
+      {
+        "id": "t14_3",
+        "course": "ENGL 1101",
+        "title": "Scenario 14 task 3",
+        "dueHours": 12,
+        "estimatedHours": 1,
+        "difficulty": 1
+      }
+    ],
+    "availability": [
+      {
+        "startHours": 2,
+        "endHours": 6
+      },
+      {
+        "startHours": 8,
+        "endHours": 12
+      },
+      {
+        "startHours": 4,
+        "endHours": 9
+      }
+    ]
+  },
+  {
+    "id": "S15",
+    "label": "Short deadline",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t15_1",
+        "course": "CSC 4360",
+        "title": "Scenario 15 task 1",
+        "dueHours": 96,
+        "estimatedHours": 1,
+        "difficulty": 5
+      },
+      {
+        "id": "t15_2",
+        "course": "MATH 2211",
+        "title": "Scenario 15 task 2",
+        "dueHours": 12,
+        "estimatedHours": 2,
+        "difficulty": 1
+      },
+      {
+        "id": "t15_3",
+        "course": "ENGL 1101",
+        "title": "Scenario 15 task 3",
+        "dueHours": 24,
+        "estimatedHours": 3,
+        "difficulty": 2
+      },
+      {
+        "id": "t15_4",
+        "course": "CSC 4360",
+        "title": "Scenario 15 task 4",
+        "dueHours": 48,
+        "estimatedHours": 4,
+        "difficulty": 3
+      }
+    ],
+    "availability": []
+  },
+  {
+    "id": "S16",
+    "label": "Typical week",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t16_1",
+        "course": "CSC 4360",
+        "title": "Scenario 16 task 1",
+        "dueHours": 12,
+        "estimatedHours": 3,
+        "difficulty": 1
+      },
+      {
+        "id": "t16_2",
+        "course": "MATH 2211",
+        "title": "Scenario 16 task 2",
+        "dueHours": 24,
+        "estimatedHours": 4,
+        "difficulty": 2
+      },
+      {
+        "id": "t16_3",
+        "course": "ENGL 1101",
+        "title": "Scenario 16 task 3",
+        "dueHours": 48,
+        "estimatedHours": 1,
+        "difficulty": 3
+      },
+      {
+        "id": "t16_4",
+        "course": "CSC 4360",
+        "title": "Scenario 16 task 4",
+        "dueHours": 72,
+        "estimatedHours": 2,
+        "difficulty": 4
+      },
+      {
+        "id": "t16_5",
+        "course": "MATH 2211",
+        "title": "Scenario 16 task 5",
+        "dueHours": 96,
+        "estimatedHours": 3,
+        "difficulty": 5
+      }
+    ],
+    "availability": [
+      {
+        "startHours": 2,
+        "endHours": 6
+      },
+      {
+        "startHours": 8,
+        "endHours": 12
+      }
+    ]
+  },
+  {
+    "id": "S17",
+    "label": "Overloaded week",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t17_1",
+        "course": "CSC 4360",
+        "title": "Scenario 17 task 1",
+        "dueHours": 24,
+        "estimatedHours": 1,
+        "difficulty": 2
+      },
+      {
+        "id": "t17_2",
+        "course": "MATH 2211",
+        "title": "Scenario 17 task 2",
+        "dueHours": 48,
+        "estimatedHours": 2,
+        "difficulty": 3
+      }
+    ],
+    "availability": [
+      {
+        "startHours": 2,
+        "endHours": 6
+      },
+      {
+        "startHours": 8,
+        "endHours": 12
+      }
+    ]
+  },
+  {
+    "id": "S18",
+    "label": "Overlapping availability",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t18_1",
+        "course": "CSC 4360",
+        "title": "Scenario 18 task 1",
+        "dueHours": 48,
+        "estimatedHours": 3,
+        "difficulty": 3
+      },
+      {
+        "id": "t18_2",
+        "course": "MATH 2211",
+        "title": "Scenario 18 task 2",
+        "dueHours": 72,
+        "estimatedHours": 4,
+        "difficulty": 4
+      },
+      {
+        "id": "t18_3",
+        "course": "ENGL 1101",
+        "title": "Scenario 18 task 3",
+        "dueHours": 96,
+        "estimatedHours": 1,
+        "difficulty": 5
+      }
+    ],
+    "availability": [
+      {
+        "startHours": 2,
+        "endHours": 6
+      },
+      {
+        "startHours": 8,
+        "endHours": 12
+      }
+    ]
+  },
+  {
+    "id": "S19",
+    "label": "No availability",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t19_1",
+        "course": "CSC 4360",
+        "title": "Scenario 19 task 1",
+        "dueHours": 72,
+        "estimatedHours": 1,
+        "difficulty": 4
+      },
+      {
+        "id": "t19_2",
+        "course": "MATH 2211",
+        "title": "Scenario 19 task 2",
+        "dueHours": 96,
+        "estimatedHours": 2,
+        "difficulty": 5
+      },
+      {
+        "id": "t19_3",
+        "course": "ENGL 1101",
+        "title": "Scenario 19 task 3",
+        "dueHours": 12,
+        "estimatedHours": 3,
+        "difficulty": 1
+      },
+      {
+        "id": "t19_4",
+        "course": "CSC 4360",
+        "title": "Scenario 19 task 4",
+        "dueHours": 24,
+        "estimatedHours": 4,
+        "difficulty": 2
+      }
+    ],
+    "availability": [
+      {
+        "startHours": -5,
+        "endHours": -1
+      }
+    ]
+  },
+  {
+    "id": "S20",
+    "label": "Short deadline",
+    "now": "2026-01-05T08:00:00Z",
+    "tasks": [
+      {
+        "id": "t20_1",
+        "course": "CSC 4360",
+        "title": "Scenario 20 task 1",
+        "dueHours": 96,
+        "estimatedHours": 3,
+        "difficulty": 5
+      },
+      {
+        "id": "t20_2",
+        "course": "MATH 2211",
+        "title": "Scenario 20 task 2",
+        "dueHours": 12,
+        "estimatedHours": 4,
+        "difficulty": 1
+      },
+      {
+        "id": "t20_3",
+        "course": "ENGL 1101",
+        "title": "Scenario 20 task 3",
+        "dueHours": 24,
+        "estimatedHours": 1,
+        "difficulty": 2
+      },
+      {
+        "id": "t20_4",
+        "course": "CSC 4360",
+        "title": "Scenario 20 task 4",
+        "dueHours": 48,
+        "estimatedHours": 2,
+        "difficulty": 3
+      },
+      {
+        "id": "t20_5",
+        "course": "MATH 2211",
+        "title": "Scenario 20 task 5",
+        "dueHours": 72,
+        "estimatedHours": 3,
+        "difficulty": 4
+      }
+    ],
+    "availability": [
+      {
+        "startHours": 2,
+        "endHours": 6
+      },
+      {
+        "startHours": 8,
+        "endHours": 12
+      }
+    ]
+  }
+]
